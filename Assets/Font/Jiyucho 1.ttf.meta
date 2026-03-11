@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 8a822d16a3bb065459d0e024647b7419
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Jiyucho
+  fontNames:
+  - Jiyucho
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 7730b61ec6ae40045a9605fd9cf63d77, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

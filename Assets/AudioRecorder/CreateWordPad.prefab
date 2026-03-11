@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6872451641286439730
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6872451641286439729}
+  - component: {fileID: 6872451641286439728}
+  - component: {fileID: 6872451641286439731}
+  m_Layer: 0
+  m_Name: CreateWordPad
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6872451641286439729
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6872451641286439730}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6872451641286439728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6872451641286439730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fec8810357456a41b3cbd69419f190e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  wordPadParent: {fileID: 0}
+  wordPad: {fileID: 1668508389433874, guid: 307b9f1affec7664aa68ac17fb6cb494, type: 3}
+  spetialPad: {fileID: 1668508389433874, guid: 9753163eab00ff0418523dd7668bd0e8, type: 3}
+  enterPad: {fileID: 1668508389433874, guid: 2e2917075724e4147a5014887dc9f109, type: 3}
+  upArrowImage: {fileID: 21300000, guid: c853c566f142f8d40a6d80e238f7b699, type: 3}
+  leftArrowImage: {fileID: 21300000, guid: 11124552102d5b344bb1115bc38664be, type: 3}
+  enterArrowImage: {fileID: 21300000, guid: 7f16d175745bc0f4d91f674f8d7dcc35, type: 3}
+  canvas: {fileID: 0}
+--- !u!114 &6872451641286439731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6872451641286439730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d786984cf8ec13546b13101d67685479, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  InputNameText: {fileID: 0}

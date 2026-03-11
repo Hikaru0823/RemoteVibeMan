@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f3758f8f58fdef43803eb9be1df0608, type: 3}
+  m_Name: PhotonServerSettings
+  m_EditorClassIdentifier: 
+  AppID: b9aa0951-7592-45e5-93d3-97b925c29650
+  VoiceAppID: a5cbd521-c299-4976-ba16-a5cb8667b104
+  ChatAppID: 
+  HostType: 1
+  PreferredRegion: 3
+  EnabledRegions: -1
+  Protocol: 0
+  ServerAddress: 
+  ServerPort: 5055
+  VoiceServerPort: 5055
+  JoinLobby: 1
+  EnableLobbyStatistics: 0
+  PunLogging: 0
+  NetworkLogging: 1
+  RunInBackground: 1
+  RpcList:
+  - Chat
+  - ColorRpc
+  - DestroyRpc
+  - DoJump
+  - Flash
+  - InstantiateRpc
+  - Marco
+  - PickupItemInit
+  - Polo
+  - PunPickup
+  - PunPickupSimple
+  - PunRespawn
+  - RequestForPickupItems
+  - RequestForPickupTimes
+  - TaggedPlayer
+  - ResetWrite_9
+  - ResetWriteNumber
+  - PunRPC_WriteMessages
+  - PunRPC_ReceiveUsePortName
+  - PunRPC_ReturnUsePortName
+  - PunRPC_ReceivePinList
+  - PunRPC_CheckPlayerList
+  - PunRPC_CheckPlayerList_PinList
+  - PunRPC_RecivePinChange
+  - PunRPC_ReturnSetTime
+  - PunRPC_ReceiveUseOnpuImage
+  - PunRPC_MikeMute
+  - PunRPC_SpeakerMute
+  - PunRPC_PlayerFlagList_Recived
+  - PunRPC_PlayerFlagList_Send
+  - PunRPC_PlayerFlagList_Clear
+  - PunRPC_VibeWrite_Recive
+  - PunRPC_TextureByteReceved
+  - SendAdress_Set
+  - SendAdress_Remove
+  - VideoChat_RawImage_Receve
+  - PunRPC_VideoChat_RawImage_Send
+  - PunRPC_VideoChat_RawImage_Recive
+  - PunRPC_PlayerList_Recived
+  DisableAutoOpenWizard: 1

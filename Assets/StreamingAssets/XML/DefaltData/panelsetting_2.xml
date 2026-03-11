@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PanelSettingInfo xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CreatePanelNumber>2</CreatePanelNumber>
+  <ImageName>
+    <string>ボタン</string>
+    <string>ボタン</string>
+    <string>ボタン</string>
+  </ImageName>
+  <WorkNumber>
+    <string>0</string>
+    <string>0</string>
+    <string>0</string>
+  </WorkNumber>
+  <ScaleNumber>
+    <string>2</string>
+    <string>2</string>
+    <string>2</string>
+  </ScaleNumber>
+  <RotateNumber>
+    <string>0</string>
+    <string>0</string>
+    <string>0</string>
+  </RotateNumber>
+  <MoveNumber_X>
+    <string>0</string>
+    <string>0</string>
+    <string>0</string>
+  </MoveNumber_X>
+  <MoveNumber_Y>
+    <string>0</string>
+    <string>0</string>
+    <string>0</string>
+  </MoveNumber_Y>
+</PanelSettingInfo>
