@@ -868,6 +868,10 @@ public class GroupSessionLocal : MonoBehaviour
         vibework_list.Add("" + "ラッチ(点滅)");
         vibework_list.Add("" + "ロールオーバー");
         vibework_list.Add("" + "ジュークボックス♪");
+        foreach(var device in EyeMoTBleManager.Instance.BleDevices)
+        {
+            vibework_list.Add(device.Name);
+        }
         vibework_list.Add("" + " " + shotTime + "sec (カスタム)");
         vibework_list.Add("" + " 1sec");
         vibework_list.Add("" + " 5sec");

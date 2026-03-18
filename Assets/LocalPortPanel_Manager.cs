@@ -487,7 +487,7 @@ public class LocalPortPanel_Manager : MonoBehaviour, IPointerEnterHandler, IPoin
             ChangeWriteVibeMan_DropDown(work_dropdown);
         });
         work_tmp.text = work_arry[work_dropdown.value];
-        if (work_dropdown.value == 5)//カスタムタイマーの時
+        if (work_dropdown.value == EyeMoTBleManager.Instance.BleDevices.Count + 5)//カスタムタイマーの時
         {
             var shotTime = XMLManager.XML_ShotTime_Read(99);
             work_dropdown.captionText.text = "sec(カスタム)";
@@ -508,7 +508,7 @@ public class LocalPortPanel_Manager : MonoBehaviour, IPointerEnterHandler, IPoin
         work_tmp.text = work_arry[drp.value];
         work_select_prop = work_dropdown.value;
         
-        if (work_arry[drp.value] == "タイマー カスタム")//ユーザーが指定出来るようにする
+        if (work_arry[drp.value < 5 ? drp.value : drp.value - EyeMoTBleManager.Instance.BleDevices.Count] == "タイマー カスタム")//ユーザーが指定出来るようにする
         {
             work_dropdown.captionText.text = "sec(カスタム)";
             work_dropdown.captionText.alignment = TMPro.TextAlignmentOptions.Right;
@@ -574,6 +574,9 @@ public class LocalPortPanel_Manager : MonoBehaviour, IPointerEnterHandler, IPoin
     //ボタンを押したときの処理の定義
     public void ClickPinButton()
     {
+        var cusumsShotTime = float.Parse(XMLManager.XML_ShotTime_Read(99));
+        string cusumstime = (cusumsShotTime * 1000).ToString("f0");
+        string[] shotTimeMap = new string[] { cusumstime, "1000", "5000", "10000", "30000", "60000"};
 #if !UNITY_WEBGL
         if (!groupSessionLocal.panelsetting_flag)
         {
@@ -664,108 +667,26 @@ public class LocalPortPanel_Manager : MonoBehaviour, IPointerEnterHandler, IPoin
 
                 Debug.Log("MouseOverWorkPanel" + pin_number);
             }
-            else if (work_dropdown.value == 5)
+            else if(work_dropdown.value < EyeMoTBleManager.Instance.BleDevices.Count+5)
+            {
+                var device = EyeMoTBleManager.Instance.BleDevices.FirstOrDefault(x => x.Name == groupSessionLocal.vibework_list[work_dropdown.value]);
+                EyeMoTBleManager.Instance.SendCommand(device);
+                StartCoroutine(VibeOn_So_Wait(0.5f, 0.5f));
+                StartCoroutine(groupSessionLocal.Timer_WaitCorutine(0.1f, this.gameObject));
+            }
+            else
             {
                 //タイマー
                 //string pin = (GSL.panel_objs.IndexOf(obj) + pin_startindex).ToString();
                 string pin = (int.Parse(pin_number) + pin_startindex).ToString();
                 string number = "8";
-                var shotTime = float.Parse(XMLManager.XML_ShotTime_Read(99));
-                string time = (shotTime * 1000).ToString("f0");
+                string time = shotTimeMap[work_dropdown.value-5 + EyeMoTBleManager.Instance.BleDevices.Count];
                 string WriteMessage = number + brank + pin + brank + time + next;
                 Debug.Log("WriteMessage" + WriteMessage);
                 SerialManager.Write(WriteMessage);
                 StartCoroutine(VibeOn_So_Wait(float.Parse(time) / 1000, 1.0f));
                 StartCoroutine(groupSessionLocal.Timer_WaitCorutine(float.Parse(time) / 1000, this.gameObject));
             }
-            else if (work_dropdown.value == 6)
-            {
-                //タイマー
-                //string pin = (GSL.panel_objs.IndexOf(obj) + pin_startindex).ToString();
-                string pin = (int.Parse(pin_number) + pin_startindex).ToString();
-                string number = "8";
-                string time = "1000";
-                string WriteMessage = number + brank + pin + brank + time + next;
-                Debug.Log("WriteMessage" + WriteMessage);
-                SerialManager.Write(WriteMessage);
-                StartCoroutine(VibeOn_So_Wait(float.Parse(time) / 1000, 1.0f));
-                StartCoroutine(groupSessionLocal.Timer_WaitCorutine(float.Parse(time) / 1000, this.gameObject));
-            }
-            else if (work_dropdown.value == 7)
-            {
-                //タイマー
-                //string pin = (GSL.panel_objs.IndexOf(obj) + pin_startindex).ToString();
-                string pin = (int.Parse(pin_number) + pin_startindex).ToString();
-                string number = "8";
-                string time = "5000";
-                string WriteMessage = number + brank + pin + brank + time + next;
-                Debug.Log("WriteMessage" + WriteMessage);
-                SerialManager.Write(WriteMessage);
-                StartCoroutine(VibeOn_So_Wait(float.Parse(time) / 1000, 1.0f));
-                StartCoroutine(groupSessionLocal.Timer_WaitCorutine(float.Parse(time) / 1000, this.gameObject));
-            }
-            else if (work_dropdown.value == 8)
-            {
-                //タイマー
-                //string pin = (GSL.panel_objs.IndexOf(obj) + pin_startindex).ToString();
-                string pin = (int.Parse(pin_number) + pin_startindex).ToString();
-                string number = "8";
-                string time = "10000";
-                string WriteMessage = number + brank + pin + brank + time + next;
-                Debug.Log("WriteMessage" + WriteMessage);
-                SerialManager.Write(WriteMessage);
-                StartCoroutine(VibeOn_So_Wait(float.Parse(time) / 1000, 1.0f));
-                StartCoroutine(groupSessionLocal.Timer_WaitCorutine(float.Parse(time) / 1000, this.gameObject));
-            }
-            else if (work_dropdown.value == 9)
-            {
-                //タイマー
-                //string pin = (GSL.panel_objs.IndexOf(obj) + pin_startindex).ToString();
-                string pin = (int.Parse(pin_number) + pin_startindex).ToString();
-                string number = "8";
-                string time = "30000";
-                string WriteMessage = number + brank + pin + brank + time + next;
-                Debug.Log("WriteMessage" + WriteMessage);
-                SerialManager.Write(WriteMessage);
-                StartCoroutine(VibeOn_So_Wait(float.Parse(time) / 1000, 1.0f));
-                StartCoroutine(groupSessionLocal.Timer_WaitCorutine(float.Parse(time) / 1000, this.gameObject));
-
-            }
-            else if (work_dropdown.value == 10)
-            {
-                //タイマー
-                //string pin = (GSL.panel_objs.IndexOf(obj) + pin_startindex).ToString();
-                string pin = (int.Parse(pin_number) + pin_startindex).ToString();
-                string number = "8";
-                string time = "60000";
-                string WriteMessage = number + brank + pin + brank + time + next;
-                Debug.Log("WriteMessage" + WriteMessage);
-                SerialManager.Write(WriteMessage);
-                StartCoroutine(VibeOn_So_Wait(float.Parse(time) / 1000, 1.0f));
-                StartCoroutine(groupSessionLocal.Timer_WaitCorutine(float.Parse(time) / 1000, this.gameObject));
-            }
-            GameObject.Find("ClickSE").GetComponent<AudioSource>().Play();
-            //}
-
-            /*
-            if (!GetComponentInChildren<Image>().raycastTarget)
-            {
-                //無効時間動作中の注意書き(ButtonMouseOver.csと同じTMPを管理する)
-                //連続再生なしの場合
-                if (!BayatGames.SaveGameFree.SaveGame.Load<bool>(cooltime_flag_string, false))
-                {
-                    continueinputstate_tmp.text = "連続入力無効中";
-                }
-                //
-            }
-            */
-
-            /*
-            //パーティクル再生
-            StartCoroutine(PM.InstanceParticleObjectAndPlay(this.gameObject.transform.localPosition, scale_dropdown.value, gameObject, intraction_dropdown.value, intraction_reject_toggle.isOn));
-            //音声が保存されているか確認する
-            GSL.RecordChack(tex_name);
-            */
         }
         else
         {
